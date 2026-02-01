@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web2 PWA</title>
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    #gallery img {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <button id="nav-gallery">Gallery</button>
+    <button id="nav-capture">Capture</button>
+    <button id="btn-notification">Notifications: OFF</button>
+    <button id="btn-install" style="display:none;">Install App</button>
+  </div>
+
+  <div id="offline-indicator" style="display:none;">You are offline</div>
+
+  <div id="section-gallery">
+    <h2>Photo Gallery</h2>
+    <div id="gallery-loading">Loading photos...</div>
+    <div id="gallery"></div>
+    <div id="empty-gallery" style="display:none;">No photos yet</div>
+  </div>
+
+  <div id="section-capture" style="display:none;">
+    <h2>Capture Photo</h2>
+    <video id="video-player" autoplay playsinline></video>
+    <canvas id="canvas-preview" style="display:none;"></canvas>
+    <div id="file-upload-fallback" style="display:none;">
+      <p>Camera not available:</p>
+      <input type="file" id="file-input" accept="image/*" capture="environment">
+    </div>
+    <div id="title-group" style="display:none;">
+      <label for="photo-title">Title:</label>
+      <input type="text" id="photo-title" placeholder="Photo title">
+    </div>
+    <div>
+      <button id="btn-capture">Capture</button>
+      <button id="btn-retake" style="display:none;">Retake</button>
+      <button id="btn-upload" style="display:none;">Upload</button>
+    </div>
+  </div>
+
+  <div id="sync-status" style="display:none;">
+    <span class="text">Syncing...</span>
+  </div>
+
+  <script src="/assets/js/idb-keyval.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/camera.js"></script>
+  <script src="/assets/js/push.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const registration = await navigator.serviceWorker.register('/sw.js');
+          console.log('ServiceWorker registered:', registration.scope);
+        } catch (error) {
+          console.error('ServiceWorker registration failed:', error);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
